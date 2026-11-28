@@ -1,5 +1,10 @@
 package com.ww.magpiemobile
-import android.content.*; import android.os.Bundle; import android.text.*; import android.view.*; import android.widget.*; import androidx.fragment.app.Fragment
+import android.content.*
+import android.os.Bundle
+import android.text.*
+import android.view.*
+import android.widget.*
+import androidx.fragment.app.Fragment
 class ModelsFragment:Fragment(),Reloadable{
  private var root:View?=null
  private var all:List<ModelInfo>=emptyList()
