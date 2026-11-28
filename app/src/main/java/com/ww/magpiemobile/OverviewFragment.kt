@@ -1,5 +1,8 @@
 package com.ww.magpiemobile
-import android.os.Bundle; import android.view.*; import android.widget.*; import androidx.fragment.app.Fragment
+import android.os.Bundle
+import android.view.*
+import android.widget.*
+import androidx.fragment.app.Fragment
 class OverviewFragment:Fragment(),Reloadable{
  private var root:View?=null; private fun <T:View> f(id:Int):T?=root?.findViewById(id)
  override fun onCreateView(i:LayoutInflater,c:ViewGroup?,s:Bundle?):View{ val v=i.inflate(R.layout.fragment_overview,c,false); root=v; return v }
