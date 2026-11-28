@@ -1,0 +1,8 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="12dp" android:text="官方 Web UI：Providers / Agents / Groups / Plugins / Settings 都在这里操作。" android:textSize="13sp" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="8dp">
+<Button android:id="@+id/btn_web_back" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="后退" />
+<Button android:id="@+id/btn_web_reload" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="刷新" />
+</LinearLayout>
+<ProgressBar android:id="@+id/progress_web" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="4dp" android:max="100" android:visibility="gone" />
+<WebView android:id="@+id/webview" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" /></LinearLayout>
