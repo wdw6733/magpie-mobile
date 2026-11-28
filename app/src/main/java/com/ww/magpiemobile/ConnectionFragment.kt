@@ -1,5 +1,8 @@
 package com.ww.magpiemobile
-import android.os.Bundle; import android.view.*; import android.widget.*; import androidx.fragment.app.Fragment
+import android.os.Bundle
+import android.view.*
+import android.widget.*
+import androidx.fragment.app.Fragment
 class ConnectionFragment:Fragment(),Reloadable{
  private var root:View?=null
  private var editing:Profile?=null
