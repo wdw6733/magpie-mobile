@@ -1,5 +1,10 @@
 package com.ww.magpiemobile
-import android.os.Bundle; import android.view.*; import android.widget.*; import androidx.fragment.app.Fragment; import org.json.*; import java.util.UUID
+import android.os.Bundle
+import android.view.*
+import android.widget.*
+import androidx.fragment.app.Fragment
+import org.json.*
+import java.util.UUID
 class ChatFragment:Fragment(){
  private var root:View?=null
  private var session:String=UUID.randomUUID().toString()
