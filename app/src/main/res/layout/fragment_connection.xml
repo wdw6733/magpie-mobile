@@ -1,5 +1,5 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent"><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp">
-<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="连接配置（网关密钥只存加密存储）。预置：局域网与 NetBird，可改。" android:textSize="13sp" />
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="连接配置（网关密钥只存加密存储）。预置：局域网 / NetBird / 公网，可改。管理页需要这把 Key 被授予 Admin（any），探测会分步说明。" android:textSize="13sp" />
 <ListView android:id="@+id/list_profiles" android:layout_width="match_parent" android:layout_height="240dp" />
 <EditText android:id="@+id/edit_profile_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="名称，如 局域网" />
 <EditText android:id="@+id/edit_profile_url" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Base URL，如 http://192.168.124.251:3430" />
@@ -7,6 +7,6 @@
 <Button android:id="@+id/btn_profile_save" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="保存并选用当前编辑的连接" />
 <Button android:id="@+id/btn_profile_new" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="新建连接" />
 <Button android:id="@+id/btn_profile_delete" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="删除当前编辑的连接" />
-<Button android:id="@+id/btn_profile_test" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="测试连接（/api/hello）" />
+<Button android:id="@+id/btn_probe" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="分步探测（hello → 模型 → 管理 API）" />
 <TextView android:id="@+id/text_conn_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="13sp" />
 </LinearLayout></ScrollView>
