@@ -1,5 +1,6 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="12dp">
 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="更多功能" android:textSize="16sp" />
+<Button android:id="@+id/btn_more_usage" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="用量（汇总与请求记录）" />
 <Button android:id="@+id/btn_more_keys" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="网关 Key（管理：开/关）" />
 <Button android:id="@+id/btn_more_models" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="模型（点选设为对话模型）" />
 <Button android:id="@+id/btn_more_web" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="全功能（官方 Web UI）" />
