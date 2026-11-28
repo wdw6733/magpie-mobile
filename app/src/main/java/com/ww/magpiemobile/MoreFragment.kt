@@ -8,7 +8,7 @@ import android.widget.Button
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 
-/** 「更多」根页：网关Key / 模型 / 全功能 / 连接 的入口。 */
+/** 「更多」根页：用量 / 网关Key / 模型 / 全功能 / 连接 的入口。 */
 class MoreFragment : Fragment() {
 
     private var root: View? = null
@@ -25,6 +25,7 @@ class MoreFragment : Fragment() {
         super.onViewCreated(v, s)
         try {
             val act = activity as? MainActivity
+            f<Button>(R.id.btn_more_usage)?.setOnClickListener { act?.showSub("usage") }
             f<Button>(R.id.btn_more_keys)?.setOnClickListener { act?.showSub("keys") }
             f<Button>(R.id.btn_more_models)?.setOnClickListener { act?.showSub("models") }
             f<Button>(R.id.btn_more_web)?.setOnClickListener { act?.showSub("web") }
