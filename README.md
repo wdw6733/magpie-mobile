@@ -1,61 +1,74 @@
-# Magpie 客户端（非官方）
+# Magpie 客户端（非官方）v2
 
-一个原创的、非官方的 Android 伴侣客户端，用手机使用你自己运行的 [Magpie](https://github.com/yetone/magpie) 网关。
+一个原创的、非官方的 Android 伴侣客户端，用手机管理你自己运行的 [Magpie](https://github.com/yetone/magpie)。
 
-**非官方声明**：本项目与 Magpie 作者 yetone 无关，不包含、不复制 Magpie 的源码。原生界面只使用 Magpie 官方文档 `docs/integrating.md` 里写明的网关接口；其余全部功能通过 WebView 打开 Magpie 官方 Web UI 完成。
+**非官方声明**：本项目与 Magpie 作者 yetone 无关，不包含、不复制 Magpie 的源码。接口依据是对 Magpie 开源代码的直读盘点（源码 commit `ab81a66`，盘点方法与逐条出处见开发记录），不是猜的。
 
-## 功能（底部导航，6 页）
+## v2 的通道：官方管理 API（Admin API）
 
-- **概览**：`GET /api/hello` 显示 name / version 与连接状态；`GET /v1/magpie/quotas`、`GET /v1/magpie/usage`、`GET /v1/magpie/limit` 通用 pretty 渲染（字段形状变了也不崩溃，未知 JSON 原样分行展示）。
-- **模型**：`GET /v1/models?kind=all`，搜索过滤，显示 id / display_name / owned_by / context_window / max_output_tokens / reasoning_levels，点一项复制模型 id。
-- **对话**：从模型页复制 id 后粘贴选择模型，`POST /v1/chat/completions` 流式（SSE）对话，逐字显示；每段对话带 `X-Magpie-Session: <uuid>`，「新对话」生成新 uuid。
-- **用量**：用量汇总 + `GET /v1/magpie/usage/requests?cursor=start` 请求列表，按 `next_cursor` 游标分页「加载更多」。
-- **全功能**：WebView 打开你配置的 Magpie 地址根路径（官方 Web UI），Providers / Agents / Groups / Plugins / Settings 都在里面；JS 开启、支持文件下载、后退与刷新。
-- **连接**：多连接配置，可新增 / 编辑 / 删除 / 切换 / 测试连接。
+Magpie 专门为脚本/第三方客户端留了一条正门：**管理 API**，路径前缀 `/v1/magpie/admin/`，和网关共用同一个端口。它复用的就是官方页面背后的同一批 handler，所以 App 里做的事和网页里做的事不会漂移。
 
-另：文档里的 `GET /v1/magpie/route?session=<id>` 已在代码接口层预留说明（对话页使用同一 session id），当前原生界面主要用于排障时查询路由选择。
+- 鉴权：网关 Key（`Authorization: Bearer <key>`），且这把 Key 必须被授予 **Admin** 权限。
+- 它**拒绝一切浏览器请求**（带 `Origin` / `Sec-Fetch-*` 头一律 403，错误码 `admin_browser_refused`）——所以这条通道只能给原生 App / 脚本用，网页里用不了，本 App 天然符合。
+- 错误是 JSON：`{"error":{"message","type","code"}}`，常见 code：`gateway_key_not_admin`（Key 没 Admin）、`admin_key_required`（没带 Key/Key 不对）、`admin_unavailable`（这个实例没开放管理 API）。
+- 刻意排除的操作（管理 API 里没有）：读供应商已存的密钥、读网关 Key 明文、给 Key 授 Admin 本身。这些只能在网页版或 CLI 做。
 
-## 只用文档接口
+管理 API 覆盖不到的功能（设置全量、插件、会话、Agent 接线等），在 App 的「全功能」页里用官方 Web UI 完成（Web UI 是另一套登录：Web 密钥 → Cookie，与网关 Key 不是一回事）。
 
-| 接口 | 用途 |
-| --- | --- |
-| `GET /api/hello` | 连接检测（name / version） |
-| `GET /v1/models?kind=all` | 模型目录 |
-| `POST /v1/chat/completions` | 流式对话 |
-| `GET /v1/magpie/quotas` | 订阅额度 |
-| `GET /v1/magpie/usage` | 用量汇总 |
-| `GET /v1/magpie/usage/requests` | 请求列表（游标分页） |
-| `GET /v1/magpie/limit` | 当前密钥限额 |
-| `GET /v1/magpie/route?session=<id>` | 路由选择查询（文档接口） |
+## 怎么给网关 Key 开 Admin（任选一种，只需做一次）
 
-鉴权：`Authorization: Bearer <gateway key>`。没有发明任何未文档化的管理 REST 接口；管理类操作一律走官方 Web UI。
+1. **网页版**：打开 Magpie 网页版 →「网关 Key」→ 选中你的 Key → 开 Admin，范围选**允许任何地址**（手机不在本机，必须选 any，只选 local 手机用不了）。
+2. **CLI**：`magpie gateway-key admin <id> any`，其中 `<id>` 是这把 Key 的 id。Docker 部署就对容器执行，例如 `docker exec <容器名> magpie gateway-key admin <id> any`（具体以你的部署为准）。
 
-## 怎么填连接
+开好后，在 App「连接」页点「分步探测」，第三步显示 ✓ 即成功。
 
-1. 先让 Magpie 在你的电脑 / NAS 上运行，并开启局域网共享：Magpie **Settings → Network and sharing / 网络与共享** 里打开共享，在那里创建 / 查看 **gateway keys（网关密钥）**。
-2. 在本 App「连接」页填写：
-   - 名称：随便起，如「局域网」
-   - Base URL：见下方预置
-   - Gateway Key：上一步的网关密钥
-3. 点「测试连接」，看到 `{"name":"magpie","version":...}` 即成功，再点「保存并选用」。
+## 功能（底部 6 个标签）
+
+- **概览**：`GET /api/hello`（name/version）+ `/v1/magpie/quotas` + `/v1/magpie/usage` + `/v1/magpie/limit`，通用容错渲染，字段形状变了也不崩。
+- **供应商**（管理 API）：`GET /v1/magpie/admin/providers` 列表与详情；点详情里的按钮可**开启 / 关闭 / 测试 / 查余额**（`POST /v1/magpie/admin/provider/{action}`，执行前有二次确认，服务端报错原文展示）。
+- **路由组**（管理 API）：`GET /v1/magpie/admin/routing-groups` 列表与详情；可**启用 / 停用**组（`POST /v1/magpie/admin/routing-groups/switch`，源码核实该动作就是开关组，不是“切换当前组”）。
+- **对话**：模型**下拉选择**（来自 `GET /v1/models?kind=chat`，v2 补上 v1 的缺口），`POST /v1/chat/completions` SSE 流式，带 `X-Magpie-Session`；首 token 后与本轮结束时各查一次 `GET /v1/magpie/route?session=` 显示路由信息。
+- **用量**：用量汇总 + `/v1/magpie/usage/requests` 游标分页。
+- **更多**：
+  - **网关 Key**（管理 API）：`GET /v1/magpie/admin/gateway-keys` 列表与详情，可**开启 / 关闭**某把 Key（`POST /v1/magpie/admin/gateway-keys/{on-key|off-key}`，二次确认）。**完整密钥永不显示**：优先显示服务端给的 masked，万一响应带 secret 也只显示短前缀。
+  - **模型**：`GET /v1/models?kind=all`，搜索；点一项 = 复制 id **并设为对话模型**。
+  - **全功能**：官方 Web UI（懒加载，第一次打开才创建 WebView）。
+  - **连接**：多配置管理 + 分步探测（见下）。
+
+## 连接与分步探测
 
 预置连接（可编辑）：
 
 - **局域网**：`http://192.168.124.251:3430`
 - **NetBird**：`http://10.99.59.196:3430`
+- **公网**：`https://magpie.66012943.xyz:54443`
 
-注意：端口以你自己 Magpie 的实际设置为准（官方默认本地端口见 Magpie 文档 / settings.json 的 `port`；上面预置的 3430 是本用户当前实例的端口，不对就改）。手机必须能到达该地址：同一局域网，或手机已加入同一 NetBird 网络。不要把网关端口直接暴露到公网。
+在「连接」页填入网关 Key（只需填 Key，不需要 Web 密钥），点「分步探测」：
+
+1. `/api/hello` — 站点是否可达、版本；
+2. `/v1/models` — 网关 Key 是否可用、模型数；
+3. `GET /v1/magpie/admin/providers` — 管理 API 是否可用：
+   - 返回 `gateway_key_not_admin` → 页面给出开 Admin 的完整指引（网页版或 CLI，见上文）；
+   - 返回 `admin_unavailable`（或 404）→ 说明这个实例没开放管理 API，App 自动退回「网关功能 + 官方 Web UI」模式，管理操作请去「全功能」页做。
+
+## v2 对 v1 闪退的工程处理
+
+v1 在用户手机上启动即闪退（原因未拿到日志）。v2 按最可能的几类原因逐项设防：
+
+- **懒创建**：v1 在启动时一次性实例化全部 6 个 Fragment（含 WebView），任一初始化异常都会在启动时炸掉；v2 每个 Fragment 只在它的标签第一次被点开时才创建，容器里同一时刻只有一个，WebView 只在「全功能」第一次打开时创建。
+- **每页初始加载全包 try/catch**：出错就把错误渲染成页面文字，不崩。
+- **加密存储懒初始化 + 失败退回普通存储**，且初始化全程 try/catch。
+- **全局崩溃页**：万一仍有未捕获异常，App 不再无声消失，而是打开一个崩溃页，显示完整堆栈，带「复制堆栈」和「重新打开」按钮——截图发给开发者即可定位到行。
 
 ## 安全
 
-- 网关密钥只存手机本地的 EncryptedSharedPreferences（Android Keystore 加密），不写进代码、日志或 README，不上传任何服务器；App `allowBackup=false`。
-- 明文 HTTP 只用于局域网 / NetBird 私有地址（`network_security_config` 与 openbox 项目同款放行方式），请只在可信私有网络使用。
+- 网关 Key 只存手机本地 EncryptedSharedPreferences（Android Keystore 加密），不写进代码、日志或 README，不上传任何服务器；`allowBackup=false`。
+- App 任何界面都不显示完整网关 Key / 供应商密钥（只显示服务端 masked 或短前缀）。
+- 明文 HTTP 只用于局域网 / NetBird 私有地址，请只在可信私有网络使用；公网请用 HTTPS 地址。
 
 ## 下载 APK
 
-GitHub Actions 构建：推送到 `main` 后，打开仓库 **Actions → Build APK → 最新一次运行 → Artifacts**，下载 `magpie-mobile-debug-apk`，解压得到 `app-debug.apk` 安装（需允许安装未知来源）。打 `v*` 标签后 APK 还会挂到对应 Release。
-
-当前是 debug 签名 APK，仅供自己使用。
+GitHub Actions 构建：推送到 `main` 后，打开仓库 **Actions → Build APK → 最新一次运行 → Artifacts**，下载 `magpie-mobile-debug-apk`，解压得到 `app-debug.apk` 安装（需允许安装未知来源）。打 `v*` 标签后 APK 还会挂到对应 Release。当前是 debug 签名 APK，仅供自己使用。
 
 ## 本地构建
 
@@ -66,14 +79,13 @@ gradle assembleDebug
 # 产物：app/build/outputs/apk/debug/app-debug.apk
 ```
 
-本仓库没有 Gradle Wrapper（与 openbox-panel-companion 同款做法），本地请直接安装 Gradle。
-
 技术栈：Kotlin、Views/XML（非 Compose）、OkHttp、EncryptedSharedPreferences，compileSdk 34 / minSdk 26 / Java 17。
 
-## 局限
+## 已知说明
 
-- 原生接口未在真实 Magpie 实例上逐项实测；解析全部按「缺字段不崩溃、未知形状通用渲染」写。显示异常时请先用「全功能」页的官方 Web UI，并反馈时不要带上网关密钥。
-- 对话页模型选择是粘贴模型 id（模型页点按即复制），没有做下拉选择器。
+- 管理动作的请求体均按源码核对：供应商动作发送该供应商的完整对象（与 `/api/provider/{action}` 同构）；路由组 switch 发送组对象 + `on` 布尔（`on` 是 groups handler 的扩展字段）；网关 Key 开/关发送 `{"key": "<id>"}`（access.Change 按 id 匹配，源码核实）。
+- `POST /v1/magpie/admin/signin`（厂商账号登录）本版只在接口层预留，未做原生界面：它返回的是厂商登录页地址/验证码，本就需要在有浏览器的设备上完成，App 内请走「全功能」的官方 Web UI 登录。
+- 未在真实 Magpie 实例上实测（开发环境连不到用户实例）；所有解析按「缺字段不崩溃、未知形状通用渲染、服务端错误原文展示」写。
 
 ## 许可证
 
