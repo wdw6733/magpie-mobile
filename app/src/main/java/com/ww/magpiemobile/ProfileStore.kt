@@ -1,5 +1,8 @@
 package com.ww.magpiemobile
-import android.content.*; import androidx.security.crypto.*; import org.json.*; import java.util.UUID
+import android.content.*
+import androidx.security.crypto.*
+import org.json.*
+import java.util.UUID
 class ProfileStore private constructor(ctx:Context){
  companion object{ @Volatile private var inst:ProfileStore?=null; fun getInstance(c:Context):ProfileStore=inst?:synchronized(this){ inst?:ProfileStore(c.applicationContext).also{inst=it} }; fun newId()=UUID.randomUUID().toString() }
  var secureFailed=false; private set
