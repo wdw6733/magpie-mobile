@@ -1,5 +1,5 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
-<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="12dp" android:text="官方 Web UI：Providers / Agents / Groups / Plugins / Settings 都在这里操作。" android:textSize="13sp" />
+<TextView android:id="@+id/text_web_hint" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="12dp" android:text="官方 Web UI：Providers / Agents / Groups / Plugins / Settings 都在这里操作。注意：Web UI 用的是 Web 密钥登录（与网关 Key 不同），首次打开按页面提示粘贴 Web 密钥。" android:textSize="13sp" />
 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="8dp">
 <Button android:id="@+id/btn_web_back" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="后退" />
 <Button android:id="@+id/btn_web_reload" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="刷新" />
