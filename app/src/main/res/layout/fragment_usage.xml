@@ -1,0 +1,5 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="12dp">
+<Button android:id="@+id/btn_refresh_usage" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="刷新用量" />
+<TextView android:id="@+id/text_usage" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="13sp" android:typeface="monospace" />
+<ListView android:id="@+id/list_requests" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+<Button android:id="@+id/btn_more_usage" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="加载更多请求" /></LinearLayout>
