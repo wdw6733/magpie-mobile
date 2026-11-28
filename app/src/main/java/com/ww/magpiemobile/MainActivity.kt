@@ -1,5 +1,10 @@
 package com.ww.magpiemobile
-import android.os.Bundle; import androidx.activity.OnBackPressedCallback; import androidx.appcompat.app.AppCompatActivity; import androidx.appcompat.widget.Toolbar; import androidx.fragment.app.Fragment; import com.google.android.material.bottomnavigation.BottomNavigationView
+import android.os.Bundle
+import androidx.activity.OnBackPressedCallback
+import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.Toolbar
+import androidx.fragment.app.Fragment
+import com.google.android.material.bottomnavigation.BottomNavigationView
 class MainActivity:AppCompatActivity(){
  private val titles=arrayOf("概览","模型","对话","用量","全功能","连接")
  private val menuIds=intArrayOf(R.id.nav_overview,R.id.nav_models,R.id.nav_chat,R.id.nav_usage,R.id.nav_web,R.id.nav_conn)
