@@ -1,7 +1,10 @@
 package com.ww.magpiemobile
 import android.os.Bundle; import android.view.*; import android.widget.*; import androidx.fragment.app.Fragment; import org.json.*; import java.util.UUID
 class ChatFragment:Fragment(){
- private var root:View?=null; private var session:String=UUID.randomUUID().toString(); private val history=JSONArray(); private val transcript=StringBuilder()
+ private var root:View?=null
+ private var session:String=UUID.randomUUID().toString()
+ private val history=JSONArray()
+ private val transcript=StringBuilder()
  private fun <T:View> f(id:Int):T?=root?.findViewById(id)
  override fun onCreateView(i:LayoutInflater,c:ViewGroup?,s:Bundle?):View{ val v=i.inflate(R.layout.fragment_chat,c,false); root=v; return v }
  override fun onViewCreated(v:View,s:Bundle?){ super.onViewCreated(v,s); f<Button>(R.id.btn_new_chat)?.setOnClickListener{ session=UUID.randomUUID().toString(); while(history.length()>0) history.remove(0); transcript.clear(); f<TextView>(R.id.text_chat)?.text="新对话已开始。会话: "+session }; f<Button>(R.id.btn_send_chat)?.setOnClickListener{send()} }
