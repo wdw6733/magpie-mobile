@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Magpie gateway is plain HTTP on LAN / NetBird private addresses by design; cleartext permitted like openbox project. Only use on trusted private networks. -->
+<network-security-config><base-config cleartextTrafficPermitted="true"><trust-anchors><certificates src="system" /><certificates src="user" /></trust-anchors></base-config></network-security-config>
