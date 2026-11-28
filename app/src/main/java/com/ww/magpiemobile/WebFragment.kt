@@ -1,7 +1,9 @@
 package com.ww.magpiemobile
 import android.app.DownloadManager; import android.content.*; import android.net.Uri; import android.os.*; import android.view.*; import android.webkit.*; import android.widget.*; import androidx.fragment.app.Fragment
 class WebFragment:Fragment(),Reloadable{
- private var root:View?=null; private var web:WebView?=null; private var loaded:String?=null
+ private var root:View?=null
+ private var web:WebView?=null
+ private var loaded:String?=null
  private fun <T:View> f(id:Int):T?=root?.findViewById(id)
  override fun onCreateView(i:LayoutInflater,c:ViewGroup?,s:Bundle?):View{ val v=i.inflate(R.layout.fragment_web,c,false); root=v; return v }
  override fun onViewCreated(v:View,s:Bundle?){ super.onViewCreated(v,s); val wv=f<WebView>(R.id.webview)?:return; web=wv; wv.settings.javaScriptEnabled=true; wv.settings.domStorageEnabled=true; wv.settings.useWideViewPort=true; wv.settings.loadWithOverviewMode=true; CookieManager.getInstance().setAcceptCookie(true); CookieManager.getInstance().setAcceptThirdPartyCookies(wv,true)
