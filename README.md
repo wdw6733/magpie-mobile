@@ -22,14 +22,19 @@ Magpie 专门为脚本/第三方客户端留了一条正门：**管理 API**，�
 
 开好后，在 App「连接」页点「分步探测」，第三步显示 ✓ 即成功。
 
-## 功能（底部 6 个标签）
+## 更新日志
+
+- **0.2.1**：修复启动即闪退——底部导航有 6 项，超过 `BottomNavigationView` 的硬上限 5 项，布局加载时抛 `IllegalArgumentException`（v1 起的老 bug，0.2.0 的崩溃页把堆栈打出来才定位到）。底部导航改为 5 项（概览 / 供应商 / 路由组 / 对话 / 更多），「用量」移入「更多」页。
+- **0.2.0**：主通道换成官方管理 API（Admin API），懒创建 Fragment + 全局崩溃页 + 分步探测。
+
+## 功能（底部 5 个标签）
 
 - **概览**：`GET /api/hello`（name/version）+ `/v1/magpie/quotas` + `/v1/magpie/usage` + `/v1/magpie/limit`，通用容错渲染，字段形状变了也不崩。
 - **供应商**（管理 API）：`GET /v1/magpie/admin/providers` 列表与详情；点详情里的按钮可**开启 / 关闭 / 测试 / 查余额**（`POST /v1/magpie/admin/provider/{action}`，执行前有二次确认，服务端报错原文展示）。
 - **路由组**（管理 API）：`GET /v1/magpie/admin/routing-groups` 列表与详情；可**启用 / 停用**组（`POST /v1/magpie/admin/routing-groups/switch`，源码核实该动作就是开关组，不是“切换当前组”）。
 - **对话**：模型**下拉选择**（来自 `GET /v1/models?kind=chat`，v2 补上 v1 的缺口），`POST /v1/chat/completions` SSE 流式，带 `X-Magpie-Session`；首 token 后与本轮结束时各查一次 `GET /v1/magpie/route?session=` 显示路由信息。
-- **用量**：用量汇总 + `/v1/magpie/usage/requests` 游标分页。
 - **更多**：
+  - **用量**：用量汇总 + `/v1/magpie/usage/requests` 游标分页。
   - **网关 Key**（管理 API）：`GET /v1/magpie/admin/gateway-keys` 列表与详情，可**开启 / 关闭**某把 Key（`POST /v1/magpie/admin/gateway-keys/{on-key|off-key}`，二次确认）。**完整密钥永不显示**：优先显示服务端给的 masked，万一响应带 secret 也只显示短前缀。
   - **模型**：`GET /v1/models?kind=all`，搜索；点一项 = 复制 id **并设为对话模型**。
   - **全功能**：官方 Web UI（懒加载，第一次打开才创建 WebView）。
