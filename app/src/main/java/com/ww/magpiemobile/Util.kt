@@ -1,5 +1,8 @@
 package com.ww.magpiemobile
-import android.os.Handler; import android.os.Looper; import org.json.*; import java.util.concurrent.Executors
+import android.os.Handler
+import android.os.Looper
+import org.json.*
+import java.util.concurrent.Executors
 interface Reloadable{ fun reload() }
 object Bg{ private val ex=Executors.newCachedThreadPool(); private val h=Handler(Looper.getMainLooper()); fun <T> run(task:()->T, ok:(T)->Unit, err:(Exception)->Unit={}){ ex.execute{ try{val r=task(); h.post{ok(r)}}catch(e:Exception){h.post{err(e)}} } }; fun post(t:()->Unit){h.post{t()}} }
 object JsonUtil{
