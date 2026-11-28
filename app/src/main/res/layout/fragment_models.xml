@@ -1,0 +1,4 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="12dp">
+<EditText android:id="@+id/edit_model_search" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="搜索模型 id / 名称 / 提供方" />
+<Button android:id="@+id/btn_refresh_models" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="刷新模型（kind=all）· 点一项复制模型 id" />
+<ListView android:id="@+id/list_models" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" /></LinearLayout>
