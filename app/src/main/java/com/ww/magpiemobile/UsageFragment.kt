@@ -1,7 +1,9 @@
 package com.ww.magpiemobile
 import android.os.Bundle; import android.view.*; import android.widget.*; import androidx.fragment.app.Fragment; import org.json.*
 class UsageFragment:Fragment(),Reloadable{
- private var root:View?=null; private var nextCursor:String?=null; private val items=mutableListOf<String>()
+ private var root:View?=null
+ private var nextCursor:String?=null
+ private val items=mutableListOf<String>()
  private fun <T:View> f(id:Int):T?=root?.findViewById(id)
  override fun onCreateView(i:LayoutInflater,c:ViewGroup?,s:Bundle?):View{ val v=i.inflate(R.layout.fragment_usage,c,false); root=v; return v }
  override fun onViewCreated(v:View,s:Bundle?){ super.onViewCreated(v,s); f<Button>(R.id.btn_refresh_usage)?.setOnClickListener{reload()}; f<Button>(R.id.btn_more_usage)?.setOnClickListener{loadRequests(false)}; reload() }
