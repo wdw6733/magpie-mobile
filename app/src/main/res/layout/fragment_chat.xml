@@ -1,6 +1,10 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="12dp">
-<EditText android:id="@+id/edit_chat_model" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="模型 id（在「模型」页点一项可复制后粘贴）" />
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="模型（下拉选择，来自 /v1/models）" android:textSize="13sp" />
+<Spinner android:id="@+id/spinner_chat_model" android:layout_width="match_parent" android:layout_height="wrap_content" />
+<Button android:id="@+id/btn_refresh_chat_models" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="刷新模型列表" />
+<EditText android:id="@+id/edit_chat_model" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="或手动输入模型 id（填了就用这个，覆盖下拉）" />
 <Button android:id="@+id/btn_new_chat" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="新对话" />
 <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"><TextView android:id="@+id/text_chat" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="15sp" /></ScrollView>
+<TextView android:id="@+id/text_route" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="12sp" />
 <EditText android:id="@+id/edit_chat_input" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="输入消息…" android:minLines="2" />
 <Button android:id="@+id/btn_send_chat" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="发送（流式）" /></LinearLayout>
