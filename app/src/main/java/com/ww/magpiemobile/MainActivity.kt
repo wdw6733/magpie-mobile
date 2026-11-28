@@ -12,15 +12,17 @@ import com.google.android.material.bottomnavigation.BottomNavigationView
  *同一时刻容器里只有一个 Fragment（replace）。v1 在启动时一次性实例化全部
  * Fragment（含 WebView），任一初始化异常都会让 App 启动即闪退，v2 杜绝此事。
  *
- * 底部 6 个标签：概览 / 供应商 / 路由组 / 对话 / 用量 / 更多
- * 「更多」页内再进入：网关Key / 模型 / 全功能 / 连接（仍高亮「更多」标签）。
+ * 底部 5 个标签：概览 / 供应商 / 路由组 / 对话 / 更多
+ * （BottomNavigationView 硬上限就是 5 项，v0.2.0 放了 6 项导致启动即崩，0.2.1 修正。）
+ * 「更多」页内再进入：用量 / 网关Key / 模型 / 全功能 / 连接（仍高亮「更多」标签）。
  */
 class MainActivity : AppCompatActivity() {
 
     companion object {
-        private val TAB_TAGS = listOf("overview", "providers", "groups", "chat", "usage", "more")
-        private val TAB_TITLES = listOf("概览", "供应商", "路由组", "对话", "用量", "更多")
+        private val TAB_TAGS = listOf("overview", "providers", "groups", "chat", "more")
+        private val TAB_TITLES = listOf("概览", "供应商", "路由组", "对话", "更多")
         private val SUB_TITLES = mapOf(
+            "usage" to "用量",
             "keys" to "网关 Key",
             "models" to "模型",
             "web" to "全功能（官方 Web UI）",
@@ -30,7 +32,7 @@ class MainActivity : AppCompatActivity() {
 
     private val menuIds = intArrayOf(
         R.id.nav_overview, R.id.nav_providers, R.id.nav_groups,
-        R.id.nav_chat, R.id.nav_usage, R.id.nav_more
+        R.id.nav_chat, R.id.nav_more
     )
 
     private val fragments = mutableMapOf<String, Fragment>()
@@ -65,7 +67,7 @@ class MainActivity : AppCompatActivity() {
                 override fun handleOnBackPressed() {
                     // 子页先回「更多」根页
                     if (SUB_TITLES.containsKey(currentTag)) {
-                        showPage("more", 5, restore = false)
+                        showPage("more", 4, restore = false)
                         return
                     }
                     val wf = fragments["web"] as? WebFragment
@@ -89,7 +91,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun tabOf(tag: String): Int {
         val i = TAB_TAGS.indexOf(tag)
-        return if (i >= 0) i else 5 // 子页归「更多」
+        return if (i >= 0) i else 4 // 子页归「更多」
     }
 
     private fun createFragment(tag: String): Fragment {
@@ -109,7 +111,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun showSub(tag: String) {
-        showPage(tag, 5, restore = false)
+        showPage(tag, 4, restore = false)
     }
 
     fun showPage(tag: String, tab: Int, restore: Boolean) {
