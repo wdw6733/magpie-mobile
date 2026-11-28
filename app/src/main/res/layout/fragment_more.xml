@@ -1,0 +1,8 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="12dp">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="更多功能" android:textSize="16sp" />
+<Button android:id="@+id/btn_more_keys" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="网关 Key（管理：开/关）" />
+<Button android:id="@+id/btn_more_models" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="模型（点选设为对话模型）" />
+<Button android:id="@+id/btn_more_web" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="全功能（官方 Web UI）" />
+<Button android:id="@+id/btn_more_conn" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="连接（配置与分步探测）" />
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="供应商 / 路由组 / 网关 Key 走 Magpie 官方管理 API（/v1/magpie/admin/…），需要一把被授予 Admin（any）的网关 Key；其余管理功能在「全功能」的官方 Web UI 里。" android:textSize="13sp" />
+</LinearLayout>
