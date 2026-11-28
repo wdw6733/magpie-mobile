@@ -4,6 +4,5 @@
 <item android:id="@+id/nav_providers" android:icon="@drawable/ic_providers" android:title="供应商" />
 <item android:id="@+id/nav_groups" android:icon="@drawable/ic_groups" android:title="路由组" />
 <item android:id="@+id/nav_chat" android:icon="@drawable/ic_chat" android:title="对话" />
-<item android:id="@+id/nav_usage" android:icon="@drawable/ic_usage" android:title="用量" />
 <item android:id="@+id/nav_more" android:icon="@drawable/ic_more" android:title="更多" />
 </menu>
