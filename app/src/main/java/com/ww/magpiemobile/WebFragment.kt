@@ -1,5 +1,12 @@
 package com.ww.magpiemobile
-import android.app.DownloadManager; import android.content.*; import android.net.Uri; import android.os.*; import android.view.*; import android.webkit.*; import android.widget.*; import androidx.fragment.app.Fragment
+import android.app.DownloadManager
+import android.content.*
+import android.net.Uri
+import android.os.*
+import android.view.*
+import android.webkit.*
+import android.widget.*
+import androidx.fragment.app.Fragment
 class WebFragment:Fragment(),Reloadable{
  private var root:View?=null
  private var web:WebView?=null
