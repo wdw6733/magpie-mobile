@@ -48,11 +48,8 @@ class ProfileStore private constructor(ctx: Context) {
         } catch (e: Exception) {
             secureFailed = true
         }
-        if (p == null) {
-            secureFailed = true
-            p = ctx.getSharedPreferences("magpie_mobile_fallback", Context.MODE_PRIVATE)
-        }
-        prefs = p
+        if (p == null) secureFailed = true
+        prefs = p ?: ctx.getSharedPreferences("magpie_mobile_fallback", Context.MODE_PRIVATE)
         try {
             val existing = getProfiles()
             if (existing.isEmpty()) {
