@@ -1,5 +1,10 @@
 package com.ww.magpiemobile
-import okhttp3.*; import okhttp3.MediaType.Companion.toMediaType; import okhttp3.RequestBody.Companion.toRequestBody; import org.json.*; import java.io.BufferedReader; import java.util.concurrent.TimeUnit
+import okhttp3.*
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.RequestBody.Companion.toRequestBody
+import org.json.*
+import java.io.BufferedReader
+import java.util.concurrent.TimeUnit
 object ApiClient{
  private val client=OkHttpClient.Builder().connectTimeout(10,TimeUnit.SECONDS).readTimeout(60,TimeUnit.SECONDS).writeTimeout(15,TimeUnit.SECONDS).build()
  private fun req(p:Profile,path:String):Request.Builder{ val b=Request.Builder().url(p.root()+path).header("Accept","application/json").header("User-Agent","MagpieMobile/0.1.0"); if(p.key.isNotEmpty()) b.header("Authorization","Bearer "+p.key); return b }
