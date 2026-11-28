@@ -1,0 +1,6 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="12dp">
+<EditText android:id="@+id/edit_chat_model" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="模型 id（在「模型」页点一项可复制后粘贴）" />
+<Button android:id="@+id/btn_new_chat" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="新对话" />
+<ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"><TextView android:id="@+id/text_chat" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="15sp" /></ScrollView>
+<EditText android:id="@+id/edit_chat_input" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="输入消息…" android:minLines="2" />
+<Button android:id="@+id/btn_send_chat" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="发送（流式）" /></LinearLayout>
