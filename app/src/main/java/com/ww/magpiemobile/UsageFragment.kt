@@ -1,5 +1,9 @@
 package com.ww.magpiemobile
-import android.os.Bundle; import android.view.*; import android.widget.*; import androidx.fragment.app.Fragment; import org.json.*
+import android.os.Bundle
+import android.view.*
+import android.widget.*
+import androidx.fragment.app.Fragment
+import org.json.*
 class UsageFragment:Fragment(),Reloadable{
  private var root:View?=null
  private var nextCursor:String?=null
